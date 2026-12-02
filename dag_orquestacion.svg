@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" font-family="Carlito, Calibri, sans-serif">
+  <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+  </defs>
+  <style>
+    .box { fill: #fff; stroke: #333; stroke-width: 1.2; }
+    .raw { fill: #f1ece4; } .sil { fill: #e8eef6; } .gol { fill: #f7efd2; } .chk { fill: #fbe5e5; }
+    .t { font-size: 13px; font-weight: 700; }
+    .s { font-size: 11.5px; fill: #444; }
+    .h { font-size: 12px; font-weight: 700; fill: #666; letter-spacing: .05em; }
+    line, path { stroke: #444; stroke-width: 1.2; fill: none; }
+  </style>
+  <!-- encabezados -->
+  <text class="h" x="10" y="16">INGESTA → RAW</text>
+  <text class="h" x="268" y="16">SILVER</text>
+  <text class="h" x="528" y="16">CONTROL</text>
+  <text class="h" x="680" y="16">GOLD</text>
+  <text class="h" x="880" y="16">CONSUMO</text>
+
+  <!-- raw -->
+  <rect class="box raw" x="10" y="30" width="210" height="58" rx="6"/>
+  <text class="t" x="20" y="52">registrar_mediciones</text>
+  <text class="s" x="20" y="70">cada hora · hash SHA-256</text>
+  <text class="s" x="20" y="83">copia .jsonl.gz sin cambios</text>
+
+  <rect class="box raw" x="10" y="120" width="210" height="58" rx="6"/>
+  <text class="t" x="20" y="142">extraer_app</text>
+  <text class="s" x="20" y="160">diaria 15:00 UTC · incremental</text>
+  <text class="s" x="20" y="173">dispositivos, sesiones, comidas, reseñas</text>
+
+  <rect class="box raw" x="10" y="210" width="210" height="58" rx="6"/>
+  <text class="t" x="20" y="232">cargar_catalogo</text>
+  <text class="s" x="20" y="250">diaria · recetas</text>
+
+  <!-- silver -->
+  <rect class="box sil" x="268" y="30" width="215" height="44" rx="6"/>
+  <text class="t" x="278" y="50">silver_dispositivos</text>
+  <text class="s" x="278" y="66">regla D2 (un reloj activo)</text>
+
+  <rect class="box sil" x="268" y="88" width="215" height="58" rx="6"/>
+  <text class="t" x="278" y="108">silver_mediciones</text>
+  <text class="s" x="278" y="124">últimas 4 fechas (ventana 3 días)</text>
+  <text class="s" x="278" y="138">M1–M7 · partición fecha_medicion</text>
+
+  <rect class="box sil" x="268" y="160" width="215" height="44" rx="6"/>
+  <text class="t" x="278" y="180">silver_sesiones</text>
+  <text class="s" x="278" y="196">S1–S5 · partición fecha</text>
+
+  <rect class="box sil" x="268" y="218" width="215" height="44" rx="6"/>
+  <text class="t" x="278" y="238">silver_recetas / resenas</text>
+  <text class="s" x="278" y="254">R1–R6, V1–V3</text>
+
+  <rect class="box sil" x="268" y="276" width="215" height="44" rx="6"/>
+  <text class="t" x="278" y="296">silver_comidas</text>
+  <text class="s" x="278" y="312">C1–C5 · hora local</text>
+
+  <!-- control -->
+  <rect class="box chk" x="528" y="150" width="125" height="72" rx="6"/>
+  <text class="t" x="538" y="172">control_calidad</text>
+  <text class="s" x="538" y="190">si una regla supera</text>
+  <text class="s" x="538" y="203">su umbral: alerta y</text>
+  <text class="s" x="538" y="216">no publica gold</text>
+
+  <!-- gold -->
+  <rect class="box gol" x="680" y="60" width="165" height="44" rx="6"/>
+  <text class="t" x="690" y="80">gold_dimensiones</text>
+  <text class="s" x="690" y="96">usuario, receta, fecha, actividad</text>
+
+  <rect class="box gol" x="680" y="150" width="165" height="44" rx="6"/>
+  <text class="t" x="690" y="170">gold_fact_comida</text>
+  <text class="s" x="690" y="186">partición anio_mes</text>
+
+  <rect class="box gol" x="680" y="240" width="165" height="44" rx="6"/>
+  <text class="t" x="690" y="260">gold_fact_actividad_dia</text>
+  <text class="s" x="690" y="276">partición anio_mes</text>
+
+  <!-- consumo -->
+  <rect class="box" x="880" y="60" width="112" height="58" rx="6"/>
+  <text class="t" x="890" y="82">A3 retrasos</text>
+  <text class="s" x="890" y="100">diaria · monitoreo</text>
+  <rect class="box" x="880" y="150" width="112" height="58" rx="6"/>
+  <text class="t" x="890" y="172">A1 + modelo</text>
+  <text class="s" x="890" y="190">semanal</text>
+  <rect class="box" x="880" y="240" width="112" height="58" rx="6"/>
+  <text class="t" x="890" y="262">A2 dashboard</text>
+  <text class="s" x="890" y="280">diaria</text>
+
+  <!-- flechas raw -> silver -->
+  <path d="M220 59 C245 59 245 117 264 117" marker-end="url(#m)"/>
+  <path d="M220 149 C240 149 240 52 264 52" marker-end="url(#m)"/>
+  <path d="M220 149 C240 149 240 182 264 182" marker-end="url(#m)"/>
+  <path d="M220 149 C240 149 240 240 264 240" marker-end="url(#m)"/>
+  <path d="M220 149 C240 149 240 298 264 298" marker-end="url(#m)"/>
+  <path d="M220 239 C242 239 242 240 264 240" marker-end="url(#m)"/>
+  <!-- dependencias dentro de silver -->
+  <path d="M478 74 C495 76 495 86 478 90" marker-end="url(#m)"/>
+
+  <path d="M478 262 C495 266 495 272 478 278" marker-end="url(#m)"/>
+  <!-- silver -> control -->
+  <path d="M483 117 C505 117 505 170 524 172" marker-end="url(#m)"/>
+  <path d="M483 182 L524 182" marker-end="url(#m)"/>
+  <path d="M483 240 C505 240 505 195 524 195" marker-end="url(#m)"/>
+  <path d="M483 298 C510 298 510 210 524 210" marker-end="url(#m)"/>
+  <path d="M483 52 C510 52 510 160 524 162" marker-end="url(#m)"/>
+  <!-- control -> gold -->
+  <path d="M653 170 C665 170 665 82 676 82" marker-end="url(#m)"/>
+  <path d="M653 180 L676 172" marker-end="url(#m)"/>
+  <path d="M653 205 C665 205 665 262 676 262" marker-end="url(#m)"/>
+  <path d="M762 104 L762 146" marker-end="url(#m)"/>
+  <!-- gold -> consumo -->
+  <path d="M845 172 L876 179" marker-end="url(#m)"/>
+  <path d="M845 262 L876 269" marker-end="url(#m)"/>
+  <path d="M845 172 C860 172 860 269 876 272" marker-end="url(#m)"/>
+  <path d="M483 117 C620 30 840 30 876 86" marker-end="url(#m)"/>
+
+  <!-- leyenda -->
+  <rect x="10" y="350" width="980" height="110" rx="6" fill="#fafafa" stroke="#ccc"/>
+  <text class="t" x="24" y="374">Frecuencias y reintentos</text>
+  <text class="s" x="24" y="394">• registrar_mediciones corre cada hora; el resto del DAG corre una vez al día a las 15:00 UTC (12:00 en Chile), cuando ya cerró el día local en Los Ángeles (08:00 UTC).</text>
+  <text class="s" x="24" y="412">• Cada tarea se reintenta hasta 3 veces con espera creciente. Es seguro porque todas son idempotentes: raw no copia un archivo cuyo hash ya existe y silver/gold reemplazan particiones completas.</text>
+  <text class="s" x="24" y="430">• silver_mediciones reconstruye las fechas de medición que trajeron archivos nuevos (las últimas 4), leyendo la raw de esa fecha y de los 3 días siguientes, donde caen los atrasados (hasta ~70 h).</text>
+  <text class="s" x="24" y="448">• control_calidad detiene la publicación de gold si una regla afecta más filas que su umbral (por ejemplo, &gt; 5 % de mediciones repetidas), para no alimentar el modelo con un lote dañado.</text>
+</svg>

@@ -1,29 +1,41 @@
-# Datos
+# Recetas según la actividad física · Proyecto INF3862
 
-Los datos no se versionan en este repositorio. Se obtienen desde Canvas (curso INF3862,
-sección del proyecto) y se ubican localmente así:
+**Curso:** INF3862 Plataformas Big Data para Data Science · Magíster en Estadística, PUC
+**Autor:** César Campos Vergara
 
+## Caso de uso
+Recomendador de recetas que toma en cuenta la actividad física del usuario. Al abrir la app,
+la sección "Para hoy" muestra cinco recetas acordes a lo que hizo ese día (sesiones y gasto
+calórico del reloj) y a sus gustos (reseñas y recetas que ha preparado). Combina los datos del
+wearable (dispositivos, mediciones, sesiones y comidas) con recetas y reseñas de Food.com.
+
+## Entregables
+| Entrega | Contenido | Fecha |
+|---|---|---|
+| E1 · Diseño de datos | [`entregas/E1/informe.pdf`](entregas/E1/informe.pdf) | 16-11-2026 |
+| E2 · Ingesta y procesamiento | [`entregas/E2/informe.pdf`](entregas/E2/informe.pdf) y notebook [`entregas/E2/src/pipeline_e2.ipynb`](entregas/E2/src/pipeline_e2.ipynb) | 30-11-2026 |
+| E3 · Datos para ML y arquitectura final | `entregas/E3/` (pendiente) | 14-12-2026 |
+
+Registro de decisiones: [`decisiones.md`](decisiones.md)
+
+## Datos
+Los datasets no se suben al repositorio. Las instrucciones para obtenerlos y armar la muestra
+están en [`datos/README.md`](datos/README.md).
+
+## Cómo ejecutar el pipeline (E2)
+Requisitos: [uv](https://docs.astral.sh/uv/) y Python 3.11 (uv lo instala si falta).
+
+```bash
+uv sync                     # crea el entorno con las versiones de uv.lock
+uv run jupyter lab          # abrir entregas/E2/src/pipeline_e2.ipynb y ejecutar todo
 ```
-datos/
-  recipes.parquet
-  reviews.parquet
-  wearable/
-    dispositivos.csv
-    sesiones.jsonl
-    comidas.csv
-    mediciones/AAAA-MM-DD/HH.jsonl.gz
+
+O sin abrir Jupyter:
+
+```bash
+uv run jupyter nbconvert --to notebook --execute --inplace entregas/E2/src/pipeline_e2.ipynb
 ```
 
-| Fuente | Contenido |
-|---|---|
-| `recipes.parquet` | 522.517 recetas de Food.com (Kaggle, licencia CC0) |
-| `reviews.parquet` | 1.401.982 reseñas de 271.907 usuarios |
-| `dispositivos.csv` | 315 relojes vinculados a 300 usuarios |
-| `sesiones.jsonl` | 4.840 sesiones de actividad (16-12-2007 a 14-02-2008) |
-| `comidas.csv` | 22.106 comidas registradas desde la app |
-| `mediciones/` | Mediciones del reloj, agrupadas por día y hora de recepción |
-
-Todas las fechas del wearable están en UTC. La hora local se obtiene con `zona_horaria`
-de `dispositivos.csv`.
-
-La muestra que se usará en la E2 (usuarios y semanas seleccionados) se documentará aquí.
+El notebook crea `datos/lago/` con las capas `raw/`, `silver/` y `gold/`. Con la muestra
+(una semana de mediciones) tarda poco más de un minuto. `pipeline_e2.py` es la misma fuente en formato de script
+(celdas `# %%`) y `build_nb.py` regenera el notebook desde ese archivo.
