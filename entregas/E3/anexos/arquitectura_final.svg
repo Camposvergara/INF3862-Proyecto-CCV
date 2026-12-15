@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600" font-family="Carlito, Calibri, sans-serif">
+  <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+  </defs>
+  <style>
+    .col { fill: #f4f5f7; stroke: #c9ced6; }
+    .b { fill: #fff; stroke: #333; stroke-width: 1.2; }
+    .sens { fill: #fbe9e9; stroke: #b23a3a; stroke-width: 1.3; }
+    .gold { fill: #f8f0d6; stroke: #333; stroke-width: 1.2; }
+    .t { font-size: 12.5px; font-weight: 700; }
+    .s { font-size: 10.5px; fill: #333; }
+    .h { font-size: 11.5px; font-weight: 700; fill: #555; letter-spacing: .04em; }
+    line, path { stroke: #444; stroke-width: 1.2; fill: none; }
+  </style>
+
+  <!-- columnas -->
+  <rect class="col" x="5"   y="5" width="165" height="440" rx="6"/><text class="h" x="15" y="23">FUENTES</text>
+  <rect class="col" x="180" y="5" width="165" height="440" rx="6"/><text class="h" x="190" y="23">INGESTA</text>
+  <rect class="col" x="355" y="5" width="200" height="440" rx="6"/><text class="h" x="365" y="23">ALMACENAMIENTO</text>
+  <rect class="col" x="565" y="5" width="170" height="440" rx="6"/><text class="h" x="575" y="23">PROCESAMIENTO</text>
+  <rect class="col" x="745" y="5" width="170" height="440" rx="6"/><text class="h" x="755" y="23">DS / ML</text>
+  <rect class="col" x="925" y="5" width="170" height="440" rx="6"/><text class="h" x="935" y="23">CONSUMO</text>
+
+  <!-- Fuentes -->
+  <rect class="b" x="15" y="40" width="145" height="62" rx="5"/>
+  <text class="t" x="24" y="58">App de recetas</text>
+  <text class="s" x="24" y="74">usuarios, reseñas,</text>
+  <text class="s" x="24" y="87">comidas, vinculación</text>
+  <rect class="sens" x="15" y="130" width="145" height="62" rx="5"/>
+  <text class="t" x="24" y="148">Relojes (2 modelos)</text>
+  <text class="s" x="24" y="164">mediciones y sesiones;</text>
+  <text class="s" x="24" y="177">FC = dato de salud</text>
+  <rect class="b" x="15" y="220" width="145" height="50" rx="5"/>
+  <text class="t" x="24" y="238">Catálogo Food.com</text>
+  <text class="s" x="24" y="254">recetas (carga batch)</text>
+
+  <!-- Ingesta -->
+  <rect class="b" x="190" y="40" width="145" height="62" rx="5"/>
+  <text class="t" x="199" y="58">Backend de la app</text>
+  <text class="s" x="199" y="74">escribe transacciones</text>
+  <text class="s" x="199" y="87">en PostgreSQL</text>
+  <rect class="sens" x="190" y="130" width="145" height="62" rx="5"/>
+  <text class="t" x="199" y="148">Endpoint de ingesta</text>
+  <text class="s" x="199" y="164">lotes JSON por sincroni-</text>
+  <text class="s" x="199" y="177">zación → S3 raw (.jsonl.gz)</text>
+  <rect class="b" x="190" y="220" width="145" height="62" rx="5"/>
+  <text class="t" x="199" y="238">Extracción diaria</text>
+  <text class="s" x="199" y="254">PostgreSQL y catálogo</text>
+  <text class="s" x="199" y="267">→ S3 raw (incremental)</text>
+
+  <!-- Almacenamiento -->
+  <rect class="b" x="365" y="40" width="180" height="62" rx="5"/>
+  <text class="t" x="374" y="58">Amazon RDS PostgreSQL</text>
+  <text class="s" x="374" y="74">base operacional (OLTP):</text>
+  <text class="s" x="374" y="87">reglas con transacción</text>
+  <rect class="sens" x="365" y="118" width="180" height="50" rx="5"/>
+  <text class="t" x="374" y="136">S3 · raw (bronze)</text>
+  <text class="s" x="374" y="152">tal como llega + manifiesto hash</text>
+  <rect class="b" x="365" y="178" width="180" height="50" rx="5"/>
+  <text class="t" x="374" y="196">S3 · silver (Delta Lake)</text>
+  <text class="s" x="374" y="212">limpio, particionado por fecha</text>
+  <rect class="gold" x="365" y="238" width="180" height="62" rx="5"/>
+  <text class="t" x="374" y="256">S3 · gold (Delta Lake)</text>
+  <text class="s" x="374" y="272">estrella + dataset versionado</text>
+  <text class="s" x="374" y="285">(time travel = versión)</text>
+  <rect class="b" x="365" y="316" width="180" height="50" rx="5"/>
+  <text class="t" x="374" y="334">ElastiCache (Redis)</text>
+  <text class="s" x="374" y="350">top 5 y kcal del día por usuario</text>
+
+  <!-- Procesamiento -->
+  <rect class="b" x="575" y="40" width="150" height="76" rx="5"/>
+  <text class="t" x="584" y="58">Dagster (orquestador)</text>
+  <text class="s" x="584" y="74">assets raw→silver→gold,</text>
+  <text class="s" x="584" y="87">diario 15:00 UTC, ventana</text>
+  <text class="s" x="584" y="100">de 3 días, reintentos</text>
+  <rect class="b" x="575" y="140" width="150" height="76" rx="5"/>
+  <text class="t" x="584" y="158">DuckDB en ECS Fargate</text>
+  <text class="s" x="584" y="174">transforma y aplica las</text>
+  <text class="s" x="584" y="187">reglas de calidad; corre</text>
+  <text class="s" x="584" y="200">solo mientras hay trabajo</text>
+  <rect class="b" x="575" y="240" width="150" height="62" rx="5"/>
+  <text class="t" x="584" y="258">Asset checks</text>
+  <text class="s" x="584" y="274">umbral por regla: si falla,</text>
+  <text class="s" x="584" y="287">no publica gold</text>
+
+  <!-- DS/ML -->
+  <rect class="b" x="755" y="40" width="150" height="76" rx="5"/>
+  <text class="t" x="764" y="58">Notebook + scikit-learn</text>
+  <text class="s" x="764" y="74">entrena semanal sobre</text>
+  <text class="s" x="764" y="87">la versión del dataset;</text>
+  <text class="s" x="764" y="100">separación temporal</text>
+  <rect class="b" x="755" y="140" width="150" height="76" rx="5"/>
+  <text class="t" x="764" y="158">MLflow</text>
+  <text class="s" x="764" y="174">runs, métricas, hash del</text>
+  <text class="s" x="764" y="187">dataset y commit; registro</text>
+  <text class="s" x="764" y="200">de modelos</text>
+  <rect class="b" x="755" y="240" width="150" height="62" rx="5"/>
+  <text class="t" x="764" y="258">Scoring batch diario</text>
+  <text class="s" x="764" y="274">prob. alta proteína +</text>
+  <text class="s" x="764" y="287">ranking de candidatas</text>
+
+  <!-- Consumo -->
+  <rect class="b" x="935" y="40" width="150" height="62" rx="5"/>
+  <text class="t" x="944" y="58">App: "Para hoy"</text>
+  <text class="s" x="944" y="74">lee top 5 desde Redis</text>
+  <text class="s" x="944" y="87">(&lt; 200 ms)</text>
+  <rect class="b" x="935" y="130" width="150" height="62" rx="5"/>
+  <text class="t" x="944" y="148">Athena + QuickSight</text>
+  <text class="s" x="944" y="164">dashboards A1/A2 sobre</text>
+  <text class="s" x="944" y="177">gold (solo agregados)</text>
+  <rect class="b" x="935" y="220" width="150" height="62" rx="5"/>
+  <text class="t" x="944" y="238">Equipo de datos</text>
+  <text class="s" x="944" y="254">DuckDB/notebooks sobre</text>
+  <text class="s" x="944" y="267">silver y gold (A3, calidad)</text>
+
+  <!-- flechas -->
+  <line x1="160" y1="71" x2="186" y2="71" marker-end="url(#m)"/>
+  <line x1="160" y1="161" x2="186" y2="161" marker-end="url(#m)"/>
+  <line x1="160" y1="245" x2="186" y2="245" marker-end="url(#m)"/>
+  <line x1="335" y1="71" x2="361" y2="71" marker-end="url(#m)"/>
+  <line x1="335" y1="150" x2="361" y2="145" marker-end="url(#m)"/>
+  <path d="M335 245 C350 245 350 150 361 150" marker-end="url(#m)"/>
+  <path d="M455 102 L455 114" marker-end="url(#m)"/>
+  <path d="M545 143 L571 175" marker-end="url(#m)"/>
+  <path d="M571 190 L549 203" marker-end="url(#m)"/>
+  <path d="M571 205 L549 262" marker-end="url(#m)"/>
+  <path d="M650 116 L650 136" marker-end="url(#m)"/>
+  <path d="M650 216 L650 236" marker-end="url(#m)"/>
+  <!-- gold alimenta ML y consumo analítico -->
+  <path d="M545 290 L560 290 L560 318 L922 318"/>
+  <path d="M740 318 L740 78 L751 78" marker-end="url(#m)"/>
+  <path d="M922 318 L922 161 L931 161" marker-end="url(#m)"/>
+  <path d="M922 251 L931 251" marker-end="url(#m)"/>
+  <path d="M830 116 L830 136" marker-end="url(#m)"/>
+  <path d="M830 216 L830 236" marker-end="url(#m)"/>
+  <!-- scoring escribe en Redis; la app lee Redis -->
+  <path d="M800 302 L800 400 L470 400 L470 370" marker-end="url(#m)"/>
+  <text class="s" x="560" y="395">predicciones → caché</text>
+  <path d="M545 355 L555 355 L555 432 L1092 432 L1092 71 L1089 71" marker-end="url(#m)"/>
+  <text class="s" x="760" y="427">la app lee el top 5 y las kcal del día</text>
+  <text class="s" x="580" y="313">gold → modelo y dashboards</text>
+  <!-- Operación y gobierno -->
+  <rect x="5" y="455" width="1090" height="140" rx="6" fill="#eef3fa" stroke="#7a8aa0"/>
+  <text class="h" x="15" y="474">OPERACIÓN Y GOBIERNO</text>
+  <text class="s" x="15" y="494">• Accesos: AWS IAM por rol + Lake Formation (permisos por columna en Athena). Raw y silver de mediciones (frecuencia cardíaca = dato de salud) solo para el rol del pipeline y ciencia de datos;</text>
+  <text class="s" x="15" y="509">  analistas ven gold agregado; la app solo lee Redis y PostgreSQL. AuthorId seudonimizado en las tablas gold que se comparten.</text>
+  <text class="s" x="15" y="527">• Versionado: manifiesto SHA-256 de raw, versión de tabla Delta y fecha de corte del dataset; MLflow guarda hash del dataset, commit de git y métricas; cada predicción lleva versión de modelo y de datos.</text>
+  <text class="s" x="15" y="545">• Monitoreo: CloudWatch (jobs y frescura), asset checks de calidad, PSI semanal de variables, AUC semanal frente a la referencia por usuario; reentreno semanal o si PSI &gt; 0,25.</text>
+  <text class="s" x="15" y="563">• Recuperación: reintentos de Dagster (3 con espera), raw idempotente por hash, silver/gold por reemplazo de partición; backfill por fecha sin duplicar.</text>
+  <text class="s" x="15" y="581">• No incluido todavía: Spark/Databricks, streaming (Kafka/Kinesis), feature store, endpoint de modelo en línea, componente GenAI (ver informe).</text>
+</svg>
